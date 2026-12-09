@@ -3,6 +3,11 @@ import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incre
 
 // The homepage is prerendered and never revalidated, so the cache is read from the
 // Worker's static assets. This avoids needing an R2 bucket or KV namespace.
-export default defineCloudflareConfig({
-  incrementalCache: staticAssetsIncrementalCache,
-});
+export default {
+  ...defineCloudflareConfig({
+    incrementalCache: staticAssetsIncrementalCache,
+  }),
+  // `npm run build` runs the OpenNext build (so Cloudflare's default build command
+  // works). OpenNext must therefore call Next directly, not `npm run build` again.
+  buildCommand: "npx next build",
+};
