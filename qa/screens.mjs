@@ -21,7 +21,7 @@ for (const [w, h] of sizes) {
   await page.mouse.wheel(0, h * 1.2); await page.waitForTimeout(900);
   await page.screenshot({ path: `qa/shots/${w}x${h}-scrolled.png` });
   // each built section, after its reveal has played
-  for (const id of ["story", "journey"]) {
+  for (const id of ["story","journey","weddings","destinations","expertise","vision","behind","stories","journal","consultation"]) {
     const sec = page.locator(`#${id}`);
     await sec.scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 400); await page.waitForTimeout(2600);
     await sec.screenshot({ path: `qa/shots/${w}x${h}-${id}.png` });

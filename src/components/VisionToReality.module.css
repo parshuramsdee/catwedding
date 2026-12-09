@@ -1,0 +1,223 @@
+/* Centred title over one wide comparison frame; an editorial caption runs
+   beneath in three columns (status · story · instruction).              */
+.section {
+  padding: clamp(112px, 11vw, 176px) var(--margin) clamp(96px, 10vw, 160px);
+  background: var(--color-ivory);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: clamp(48px, 5.5vw, 88px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms var(--ease-editorial),
+    transform 700ms var(--ease-editorial);
+}
+.header[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+.title {
+  font-size: var(--type-section);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.title span,
+.title em {
+  display: block;
+}
+.title em {
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.figure {
+  margin: 0;
+}
+
+/* ── comparison frame ───────────────────────────────────── */
+.frame {
+  --pos: 50;
+  position: relative;
+  aspect-ratio: 2000 / 1116;
+  overflow: hidden;
+  background: var(--color-muted-stone);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  clip-path: inset(0 8% 0 8%);
+  transition: clip-path 1200ms var(--ease-curtain);
+}
+.figure[data-in="true"] .frame {
+  clip-path: inset(0);
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.sketch {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((100 - var(--pos)) * 1%) 0 0);
+}
+
+/* corner labels fade as the line passes over them */
+.corner {
+  position: absolute;
+  top: clamp(16px, 2vw, 28px);
+  padding: 7px 12px 6px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity var(--motion-medium) var(--ease-editorial);
+}
+.cornerLeft {
+  left: clamp(16px, 2vw, 28px);
+  color: var(--color-text-primary);
+  background: rgb(252 250 245 / 0.82);
+  opacity: clamp(0, (var(--pos) - 14) / 8, 1);
+}
+.cornerRight {
+  right: clamp(16px, 2vw, 28px);
+  color: var(--color-ivory);
+  background: rgb(38 40 32 / 0.55);
+  opacity: clamp(0, (86 - var(--pos)) / 8, 1);
+}
+
+/* the handle: a 44px-wide focus/drag target around a hairline */
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pos) * 1%);
+  width: 44px;
+  margin-left: -22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  touch-action: none;
+}
+.handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 0.5px rgb(38 40 32 / 0.18);
+}
+.knob {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--color-paper);
+  background: rgb(38 40 32 / 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--color-paper);
+  transition:
+    transform var(--motion-medium) var(--ease-editorial),
+    background-color var(--motion-medium) var(--ease-editorial);
+}
+.knob svg {
+  width: 22px;
+  height: 10px;
+}
+.frame:hover .knob,
+.frame:active .knob {
+  transform: scale(1.06);
+}
+.handle:focus-visible .knob {
+  background: var(--color-olive-noir);
+  outline: 1px solid var(--color-champagne);
+  outline-offset: 5px;
+}
+
+/* ── caption ────────────────────────────────────────────── */
+.caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 3.5vw, 56px);
+  align-items: start;
+  padding-top: 22px;
+  margin-top: 18px;
+  border-top: 1px solid var(--color-muted-stone);
+}
+.caption p {
+  margin: 0;
+}
+.badge {
+  justify-self: start;
+  padding: 7px 12px 6px;
+  border: 1px solid var(--color-burgundy);
+  color: var(--color-burgundy);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.captionText {
+  max-width: 36rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+.hint {
+  justify-self: end;
+  max-width: 16rem;
+  font-size: var(--type-label);
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: 96px 80px;
+  }
+  .header {
+    align-items: flex-start;
+    text-align: left;
+  }
+  /* taller crop keeps the mandap readable on narrow screens */
+  .frame {
+    aspect-ratio: 4 / 5;
+    margin-inline: calc(var(--margin) * -1);
+    clip-path: none;
+  }
+  .caption {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+  .hint {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+@media (min-width: 901px) {
+  .badge {
+    white-space: nowrap;
+  }
+}
