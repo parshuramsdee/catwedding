@@ -1,49 +1,133 @@
+/* ─────────────────────────────────────────────────────────────
+   Catapult Weddings — design tokens
+   Master brand colours, type scale, spacing and motion.
+   Ceremony palettes for the Wedding Walk are added in Stage 3.
+   ───────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* colour */
+  --color-ivory: #f7f3eb;
+  --color-olive-noir: #262820;
+  --color-champagne: #b89a65;
+  --color-burgundy: #701f30;
+  --color-paper: #fcfaf5;
+  --color-muted-stone: #d8d0c2;
+  --color-text-primary: #262820;
+  --color-text-secondary: #625b50;
+
+  /* type families (set by next/font in layout.tsx) */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-manrope), Manrope, system-ui, sans-serif;
+
+  /* fluid type scale — desktop ranges from the brief, 1440px reference */
+  --type-hero: clamp(3rem, 1.6rem + 6.2vw, 9rem);          /* 48 → 144 */
+  --type-ceremony: clamp(2.5rem, 1.5rem + 4.2vw, 6.5rem);  /* 40 → 104 */
+  --type-section: clamp(2.125rem, 1.4rem + 3vw, 5rem);     /* 34 → 80 */
+  --type-secondary: clamp(1.75rem, 1.4rem + 1.4vw, 3rem);  /* 28 → 48 */
+  --type-body: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);    /* 16 → 18 */
+  --type-nav: 0.8125rem;                                    /* 13 */
+  --type-label: 0.78rem;                                    /* 12.5 */
+
+  /* layout */
+  --margin: clamp(20px, 6.2vw, 96px);
+  --grid-gap: clamp(16px, 1.7vw, 24px);
+  --nav-h: 76px;
+
+  /* motion */
+  --motion-fast: 180ms;
+  --motion-medium: 350ms;
+  --motion-editorial: 700ms;
+  --motion-cinematic: 1400ms;
+  --ease-editorial: cubic-bezier(0.22, 0.61, 0.24, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+  text-wrap: balance;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--color-olive-noir);
+  color: var(--color-ivory);
+  font-size: 14px;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    color-scheme: dark;
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

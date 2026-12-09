@@ -1,0 +1,154 @@
+/* 12-column editorial composition, 1440px reference.
+   headline  1–10 │ portrait 7–12 (offset down)
+   copy      2–5  │
+   detail    1–4 (lower, smaller)                      */
+.section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  padding: clamp(112px, 13vw, 200px) var(--margin) clamp(112px, 12vw, 180px);
+  background: var(--color-ivory);
+}
+
+.headline {
+  grid-column: 1 / 11;
+  grid-row: 1;
+  font-size: var(--type-section);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin-bottom: clamp(56px, 7vw, 112px);
+  text-wrap: balance;
+}
+.lineWrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.line {
+  display: block;
+  transform: translateY(105%);
+  transition: transform var(--motion-cinematic) var(--ease-editorial);
+}
+.lineWrap:nth-child(2) .line {
+  transition-delay: 140ms;
+}
+.headline em {
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+[data-in="true"] .line {
+  transform: none;
+}
+
+.copy {
+  grid-column: 2 / 6;
+  grid-row: 2;
+  align-self: start;
+  max-width: 26rem;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--motion-editorial) var(--ease-editorial) 200ms,
+    transform var(--motion-editorial) var(--ease-editorial) 200ms;
+}
+.copy[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+.copy p {
+  margin: 0;
+}
+.kicker {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--color-text-primary);
+  margin-bottom: 20px !important;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-champagne);
+  width: fit-content;
+}
+
+.portrait {
+  grid-column: 7 / 13;
+  grid-row: 2 / 4;
+  margin: clamp(-120px, -6vw, -40px) 0 0;
+}
+.detail {
+  grid-column: 1 / 4;
+  grid-row: 3;
+  align-self: end;
+  margin: clamp(80px, 10vw, 160px) 0 0;
+}
+
+/* image reveal: the frame opens upward, the photo settles from a slight scale */
+.frame {
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--motion-cinematic) var(--ease-curtain);
+}
+.img {
+  width: 100%;
+  height: auto;
+  transform: scale(1.08);
+  transition: transform 2200ms var(--ease-editorial);
+}
+[data-in="true"] .frame {
+  clip-path: inset(0);
+}
+[data-in="true"] .img {
+  transform: none;
+}
+.detail .frame {
+  transition-delay: 250ms;
+}
+
+.caption {
+  margin-top: 12px;
+  font-size: var(--type-label);
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+/* tablet: same idea, less overlap */
+@media (max-width: 1024px) {
+  .headline {
+    grid-column: 1 / -1;
+  }
+  .copy {
+    grid-column: 1 / 6;
+  }
+  .portrait {
+    grid-column: 7 / 13;
+    margin-top: 0;
+  }
+  .detail {
+    grid-column: 1 / 5;
+  }
+}
+
+/* mobile: stacked, portrait full width, detail offset right */
+@media (max-width: 760px) {
+  .section {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .headline,
+  .copy,
+  .portrait {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .headline {
+    margin-bottom: 40px;
+  }
+  .copy {
+    margin-bottom: 48px;
+  }
+  .detail {
+    grid-column: 2 / -1;
+    grid-row: auto;
+    margin-top: 40px;
+  }
+}

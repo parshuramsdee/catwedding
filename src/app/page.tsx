@@ -1,69 +1,41 @@
-import Image from "next/image";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import Philosophy from "@/components/Philosophy";
 import styles from "./page.module.css";
+
+/* Sections still to be built, in the brief's stage order. Their anchors exist now
+   so navigation never dead-ends; each is replaced as its stage is approved. */
+const UPCOMING = [
+  { id: "walk", stage: 3, title: "The Wedding Walk" },
+  { id: "weddings", stage: 4, title: "Celebrations Beyond the Ordinary" },
+  { id: "destinations", stage: 4, title: "Love Knows No Borders" },
+  { id: "expertise", stage: 5, title: "The Art Behind the Extraordinary" },
+  { id: "journal", stage: 5, title: "The Journal" },
+  { id: "consultation", stage: 5, title: "Your Story Awaits" },
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Nav />
+      <main id="main">
+        <span id="top" />
+        <Hero />
+        <Philosophy />
+        <section className={styles.upcoming} aria-labelledby="upcoming-title">
+          <h2 id="upcoming-title" className={styles.heading}>
+            The rest of the story is being written.
+          </h2>
+          <ol className={styles.list}>
+            {UPCOMING.map((s) => (
+              <li key={s.id} id={s.id}>
+                <span className={styles.stage}>Stage {s.stage}</span>
+                <span className={styles.title}>{s.title}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
       </main>
-    </div>
+    </>
   );
 }
