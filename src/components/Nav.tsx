@@ -25,16 +25,37 @@ export default function Nav() {
   const menuRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Switch to the solid bar once the hero is mostly out of view.
+  // Transparent over dark full-bleed imagery (the hero, the pinned Wedding Walk);
+  // the solid ivory bar everywhere else.
   useEffect(() => {
-    // Pages without a hero use the solid bar from the first observer callback.
-    const hero = document.getElementById("hero") ?? document.body;
-    const io = new IntersectionObserver(
-      ([entry]) => setSolid(entry.target === document.body || entry.intersectionRatio < 0.15),
+    const hero = document.getElementById("hero");
+    const walk = document.getElementById("walk");
+    let overHero = false;
+    let overWalk = false;
+    const update = () => setSolid(!overHero && !overWalk);
+    const heroIo = new IntersectionObserver(
+      ([e]) => {
+        overHero = e.intersectionRatio >= 0.15;
+        update();
+      },
       { threshold: [0, 0.15, 0.5, 1] },
     );
-    io.observe(hero);
-    return () => io.disconnect();
+    // the walk counts once it covers the strip under the bar
+    const walkIo = new IntersectionObserver(
+      ([e]) => {
+        // touching the edge counts as intersecting; only real overlap should
+        overWalk = e.isIntersecting && e.intersectionRect.height > 1;
+        update();
+      },
+      { rootMargin: "0px 0px -92% 0px", threshold: [0, 0.0005, 0.002] },
+    );
+    if (hero) heroIo.observe(hero);
+    if (walk) walkIo.observe(walk);
+    if (!hero && !walk) update();
+    return () => {
+      heroIo.disconnect();
+      walkIo.disconnect();
+    };
   }, []);
 
   const close = useCallback(() => {

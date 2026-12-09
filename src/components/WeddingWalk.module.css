@@ -1,0 +1,412 @@
+/* The section is tall; its stage stays pinned while the scroll runs through it.
+   Height sets the walking pace: 340vh of scroll per chapter (about 12s of film). */
+.walk {
+  position: relative;
+  height: calc(7 * 340vh);
+  background: #2b2016;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--color-ivory);
+  --p: 0;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.film,
+.still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.film {
+  background: #2b2016;
+}
+/* the still exists for reduced motion and no-JS only */
+.still img {
+  display: none;
+}
+
+/* readable text without dimming the scene: bottom-left falloff, light top for the nav */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(28 20 14 / 0.62), rgb(28 20 14 / 0) 46%),
+    linear-gradient(to right, rgb(28 20 14 / 0.42), rgb(28 20 14 / 0) 48%),
+    linear-gradient(to bottom, rgb(28 20 14 / 0.55), rgb(28 20 14 / 0) 20%),
+    radial-gradient(ellipse 22% 42% at 100% 50%, rgb(28 20 14 / 0.42), rgb(28 20 14 / 0));
+}
+
+/* ── chapter copy ─────────────────────────────────────────── */
+.copy {
+  position: absolute;
+  left: var(--margin);
+  bottom: clamp(88px, 14vh, 168px);
+  width: min(36rem, calc(100% - 2 * var(--margin)));
+}
+
+.label {
+  color: var(--color-ivory);
+  text-shadow: 0 1px 12px rgb(28 20 14 / 0.6);
+  margin-bottom: clamp(16px, 1.8vw, 24px);
+}
+
+.title {
+  text-shadow: 0 2px 24px rgb(28 20 14 / 0.35);
+  font-size: var(--type-ceremony);
+  line-height: 0.98;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.titleInner {
+  display: block;
+}
+.title em {
+  font-style: italic;
+}
+
+.story {
+  margin: clamp(16px, 1.8vw, 24px) 0 0;
+  max-width: 30rem;
+  color: rgb(247 243 235 / 0.9);
+  text-shadow: 0 1px 14px rgb(28 20 14 / 0.55);
+}
+
+/* each line arrives on its scroll step, and leaves again when scrolling back */
+.label,
+.story {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--motion-editorial) var(--ease-editorial),
+    transform var(--motion-editorial) var(--ease-editorial);
+}
+.titleInner {
+  transform: translateY(105%);
+  transition: transform 900ms var(--ease-editorial);
+}
+.scene[data-step="1"] .label,
+.scene[data-step="2"] .label,
+.scene[data-step="3"] .label,
+.scene[data-step="3"] .story,
+.scene[data-step="3"] .cta {
+  opacity: 1;
+  transform: none;
+}
+.scene[data-step="2"] .titleInner,
+.scene[data-step="3"] .titleInner {
+  transform: none;
+}
+
+/* closing chapter: the invitation */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: clamp(20px, 2.2vw, 32px);
+  padding: 0 26px;
+  background: var(--color-ivory);
+  color: var(--color-olive-noir);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--motion-editorial) var(--ease-editorial) 200ms,
+    transform var(--motion-editorial) var(--ease-editorial) 200ms,
+    background-color var(--motion-medium) var(--ease-editorial);
+}
+.cta:hover {
+  background: var(--color-paper);
+}
+.cta svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── scroll cue, gone once the walk starts ────────────────── */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+  font-size: var(--type-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(247 243 235 / 0.8);
+  transition: opacity var(--motion-medium) var(--ease-editorial);
+}
+.cueLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(var(--color-champagne), transparent);
+}
+.stage[data-start="false"] .cue {
+  opacity: 0;
+}
+
+/* ── chapter rail: seven chapters, a golden thread fills with the walk ── */
+.rail {
+  position: absolute;
+  right: var(--margin);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 18px;
+}
+.thread {
+  position: relative;
+  width: 1px;
+  background: rgb(247 243 235 / 0.22);
+}
+.threadFill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-champagne);
+  transform-origin: top;
+  /* fills across all seven chapters */
+  transform: scaleY(var(--p));
+}
+.chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(14px, 2.2vh, 22px);
+}
+.chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: var(--type-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(247 243 235 / 0.66);
+  text-shadow: 0 1px 10px rgb(28 20 14 / 0.7);
+}
+.chapter[aria-current] {
+  color: var(--color-ivory);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+.chapter[aria-current] .num {
+  color: var(--color-champagne);
+}
+
+/* ── credit and skip ──────────────────────────────────────── */
+.credit {
+  position: absolute;
+  left: var(--margin);
+  bottom: 28px;
+  font-size: var(--type-label);
+  color: rgb(247 243 235 / 0.62);
+}
+.skip {
+  position: absolute;
+  right: var(--margin);
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: var(--type-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  text-decoration: none;
+}
+/* one skip at a time, matching the direction of travel */
+.skipUp,
+.skipDown {
+  transition:
+    opacity var(--motion-medium) var(--ease-editorial),
+    visibility 0s linear var(--motion-medium);
+}
+.stage[data-dir="down"] .skipUp,
+.stage[data-dir="up"] .skipDown {
+  opacity: 0;
+  visibility: hidden;
+}
+.stage[data-dir="down"] .skipDown,
+.stage[data-dir="up"] .skipUp {
+  transition-delay: 0s;
+}
+.skipUp:hover svg {
+  transform: translateY(-3px);
+}
+.skip svg {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--motion-medium) var(--ease-editorial);
+}
+.skip:hover svg {
+  transform: translateY(3px);
+}
+
+/* ── skip curtain: closes in the direction of travel, opens on the other side ── */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  background: var(--color-olive-noir);
+  color: var(--color-ivory);
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+}
+/* waiting just off-screen on the side it will enter from */
+.curtain[data-dir="down"] {
+  clip-path: inset(100% 0 0 0);
+}
+.curtain[data-dir="up"] {
+  clip-path: inset(0 0 100% 0);
+}
+.curtain[data-state="in"],
+.curtain[data-state="out"] {
+  visibility: visible;
+  pointer-events: auto;
+  transition: clip-path 750ms var(--ease-curtain);
+}
+.curtain[data-state="in"] {
+  clip-path: inset(0);
+}
+/* leaving: it keeps travelling the same way */
+.curtain[data-dir="down"][data-state="out"] {
+  clip-path: inset(0 0 100% 0);
+}
+.curtain[data-dir="up"][data-state="out"] {
+  clip-path: inset(100% 0 0 0);
+}
+.curtainMark {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  padding-left: 0.34em; /* optically centre the tracked word */
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 500ms var(--ease-editorial),
+    transform 500ms var(--ease-editorial);
+}
+.curtainLine {
+  justify-self: center;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(var(--color-champagne), transparent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 600ms var(--ease-editorial);
+}
+.curtain[data-dir="up"] .curtainLine {
+  background: linear-gradient(transparent, var(--color-champagne));
+  transform-origin: bottom;
+}
+.curtain[data-state="in"] .curtainMark {
+  opacity: 1;
+  transform: none;
+  transition-delay: 380ms;
+}
+.curtain[data-state="in"] .curtainLine {
+  transform: none;
+  transition-delay: 480ms;
+}
+
+/* ── tablet / phone ───────────────────────────────────────── */
+/* phones and tablets: the chapter list folds into a thin progress line under the bar */
+@media (max-width: 900px) {
+  .rail {
+    top: calc(var(--nav-h) + 14px);
+    left: var(--margin);
+    transform: none;
+    height: 1px;
+  }
+  .chapters {
+    display: none;
+  }
+  .thread {
+    width: 100%;
+    height: 1px;
+  }
+  .threadFill {
+    transform-origin: left;
+    transform: scaleX(var(--p));
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .shade {
+    background:
+      linear-gradient(to top, rgb(28 20 14 / 0.72), rgb(28 20 14 / 0) 52%),
+      linear-gradient(to bottom, rgb(28 20 14 / 0.3), rgb(28 20 14 / 0) 24%);
+  }
+  .copy {
+    bottom: 96px;
+  }
+  .cue {
+    display: none;
+  }
+}
+
+/* ── reduced motion: no pinning, no film; seven still panels, every line shown ── */
+@media (prefers-reduced-motion: reduce) {
+  .walk {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .scene {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .film,
+  .cue,
+  .rail {
+    display: none;
+  }
+  .still img {
+    display: block;
+  }
+  .label,
+  .story,
+  .cta,
+  .titleInner {
+    opacity: 1;
+    transform: none;
+  }
+  .skip {
+    display: none;
+  }
+}

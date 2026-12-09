@@ -2,8 +2,8 @@ import Reveal from "./Reveal";
 import styles from "./JourneyIntro.module.css";
 
 /**
- * Threshold to the Wedding Walk (Stage 3). Only an introduction for now:
- * no chapters and no walking animation until the campaign footage is approved.
+ * Threshold to the Wedding Walk (Stage 3): introduces the seven chapters that
+ * follow in WeddingWalk.
  */
 export default function JourneyIntro() {
   return (
