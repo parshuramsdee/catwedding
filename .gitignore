@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 /qa/shots
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars*

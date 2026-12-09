@@ -160,13 +160,36 @@ export default function WeddingWalk() {
     const steps = new Array(N).fill(-1);
     const opac = new Array(N).fill(-1);
 
+    // Each film is downloaded whole and played from memory. Scrubbing needs every
+    // frame to be seekable, and not every host honours Range requests (Cloudflare's
+    // asset server, for one, answers with the full file), which leaves a streamed
+    // video unseekable. A blob URL is always seekable, on every browser.
+    const blobUrls: string[] = [];
+    const aborter = new AbortController();
     const load = (i: number) => {
       if (i < 0 || i >= N || loaded[i]) return;
       loaded[i] = true;
       const v = videos[i];
+      const url = src(CHAPTERS[i].key, portrait, "");
       v.poster = src(CHAPTERS[i].key, portrait, "-poster");
-      v.src = src(CHAPTERS[i].key, portrait, "");
-      v.load();
+      fetch(url, { signal: aborter.signal })
+        .then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.blob();
+        })
+        .then((blob) => {
+          const objectUrl = URL.createObjectURL(blob);
+          blobUrls.push(objectUrl);
+          v.src = objectUrl;
+          v.load();
+        })
+        .catch((err: unknown) => {
+          if (aborter.signal.aborted) return;
+          // fall back to streaming the file directly
+          void err;
+          v.src = url;
+          v.load();
+        });
     };
 
     const cleanups = videos.map((v, i) => {
@@ -271,6 +294,8 @@ export default function WeddingWalk() {
     tick();
 
     return () => {
+      aborter.abort();
+      blobUrls.forEach((u) => URL.revokeObjectURL(u));
       io.disconnect();
       cancelAnimationFrame(raf);
       cleanups.forEach((c) => c());

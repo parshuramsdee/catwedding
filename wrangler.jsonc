@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Must match the Worker's name in the Cloudflare dashboard exactly.
+	"name": "catapultt",
+	// Built by `npx opennextjs-cloudflare build` — always build before `npx wrangler deploy`.
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference used by OpenNext; the service name must equal "name" above.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "catapultt"
+		}
+	],
+	"images": {
+		// Next.js <Image> optimisation through Cloudflare Images (works on the free plan).
+		"binding": "IMAGES"
+	},
+	"observability": {
+		"enabled": true
+	}
+	// No R2/KV buckets: the site is fully prerendered, so the incremental cache
+	// lives in static assets (see open-next.config.ts). Nothing to create first.
+	//
+	// Secrets (never put them here): npx wrangler secret put CONSULTATION_WEBHOOK_URL
+}
