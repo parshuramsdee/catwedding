@@ -13,13 +13,21 @@
   --color-muted-stone: #d8d0c2;
   --color-text-primary: #262820;
   --color-text-secondary: #625b50;
+  --color-champagne-text: #7d6236; /* champagne dark enough for small text on ivory (≈5.6:1) */
+
+  /* photographic art-direction colours (V2) — used through imagery and rare accents */
+  --photo-muted-rose: #c99c9c;
+  --photo-champagne-blush: #e6c6b8;
+  --photo-botanical-olive: #788368;
+  --photo-sandstone: #d3b99a;
+  --photo-warm-sunlight: #e8c994;
 
   /* type families (set by next/font in layout.tsx) */
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-body: var(--font-manrope), Manrope, system-ui, sans-serif;
 
   /* fluid type scale — desktop ranges from the brief, 1440px reference */
-  --type-hero: clamp(3rem, 1.6rem + 6.2vw, 9rem);          /* 48 → 144 */
+  --type-hero: clamp(3rem, 1.6rem + 5.2vw, 7.5rem);        /* 48 → 100 @1440 → 120 @1920 */
   --type-ceremony: clamp(2.5rem, 1.5rem + 4.2vw, 6.5rem);  /* 40 → 104 */
   --type-section: clamp(2.125rem, 1.4rem + 3vw, 5rem);     /* 34 → 80 */
   --type-secondary: clamp(1.75rem, 1.4rem + 1.4vw, 3rem);  /* 28 → 48 */
@@ -93,6 +101,54 @@ img {
 :focus-visible {
   outline: 1px solid var(--color-champagne);
   outline-offset: 4px;
+}
+
+/* small editorial label, e.g. "The art of celebration" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-champagne-text);
+}
+.eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* text link with a fine champagne underline and an up-right arrow */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background: linear-gradient(var(--color-champagne), var(--color-champagne)) 0 calc(100% - 8px) / 100% 1px no-repeat;
+  transition: background-size var(--motion-medium) var(--ease-editorial);
+}
+.text-link:hover {
+  background-size: 40% 1px;
+}
+.text-link svg,
+.arrow-icon {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  transition: transform 220ms var(--ease-editorial);
+}
+.text-link:hover svg,
+a:hover > .arrow-icon {
+  transform: translate(2px, -2px);
 }
 
 .visually-hidden {

@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Philosophy from "@/components/Philosophy";
+import JourneyIntro from "@/components/JourneyIntro";
 import styles from "./page.module.css";
 
 /* Sections still to be built, in the brief's stage order. Their anchors exist now
@@ -22,6 +23,7 @@ export default function Home() {
         <span id="top" />
         <Hero />
         <Philosophy />
+        <JourneyIntro />
         <section className={styles.upcoming} aria-labelledby="upcoming-title">
           <h2 id="upcoming-title" className={styles.heading}>
             The rest of the story is being written.

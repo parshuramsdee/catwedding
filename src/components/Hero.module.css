@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   height: 100svh;
-  min-height: 600px;
+  min-height: 620px;
   overflow: hidden;
   background: #2b2016;
   color: var(--color-ivory);
@@ -11,7 +11,7 @@
 .media {
   position: absolute;
   inset: 0;
-  animation: push 26s var(--ease-editorial) both;
+  animation: push 28s var(--ease-editorial) both;
 }
 .photo {
   width: 100%;
@@ -21,88 +21,68 @@
 }
 @keyframes push {
   from {
-    transform: scale(1.0);
+    transform: scale(1);
   }
   to {
-    transform: scale(1.07);
+    transform: scale(1.06);
   }
 }
 
-/* keeps ivory type readable over the sunlit wall */
+/* directional shade on the left only, where the type sits; the corridor,
+   its light and the bride stay untouched */
 .shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(24 17 11 / 0.74) 0%, rgb(24 17 11 / 0.42) 34%, rgb(24 17 11 / 0) 62%),
-    linear-gradient(0deg, rgb(24 17 11 / 0.45) 0%, rgb(24 17 11 / 0) 38%),
-    linear-gradient(180deg, rgb(24 17 11 / 0.35) 0%, rgb(24 17 11 / 0) 18%);
+    linear-gradient(90deg, rgb(28 20 14 / 0.66) 0%, rgb(28 20 14 / 0.36) 32%, rgb(28 20 14 / 0) 56%),
+    linear-gradient(0deg, rgb(28 20 14 / 0.38) 0%, rgb(28 20 14 / 0) 30%),
+    linear-gradient(180deg, rgb(28 20 14 / 0.3) 0%, rgb(28 20 14 / 0) 16%);
 }
 
+/* lower-middle cinematic placement, a little higher than V1 */
 .copy {
   position: absolute;
   left: var(--margin);
-  bottom: clamp(72px, 13vh, 150px);
-  width: min(58rem, calc(100% - 2 * var(--margin)));
+  bottom: clamp(104px, 17vh, 210px);
+  width: min(62rem, calc(100% - 2 * var(--margin)));
 }
-.title,
-.title * {
-  text-wrap: nowrap;
-}
-@media (max-width: 760px) {
-  .title,
-  .title * {
-    text-wrap: balance;
-  }
+
+.eyebrow {
+  color: var(--color-champagne);
+  margin-bottom: clamp(18px, 2vw, 28px);
 }
 
 .title {
   font-size: var(--type-hero);
-  line-height: 0.96;
+  line-height: 0.98;
   letter-spacing: -0.012em;
-  margin-bottom: clamp(20px, 2.4vw, 32px);
+  margin-bottom: clamp(22px, 2.4vw, 32px);
 }
 .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em; /* room for descenders inside the mask */
+  /* room inside the mask for descenders and the italic overhang */
+  padding: 0 0.1em 0.1em 0;
+  margin-bottom: -0.04em;
 }
 .line > * {
   display: block;
-  animation: rise var(--motion-cinematic) var(--ease-editorial) both;
-}
-.line:nth-child(2) > * {
-  animation-delay: 160ms;
 }
 .title em {
   font-style: italic;
 }
-@keyframes rise {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: none;
+/* two lines on wide screens; natural wrapping where the width runs out */
+@media (min-width: 900px) {
+  .line > * {
+    white-space: nowrap;
   }
 }
 
-.lede,
-.actions {
-  animation: fade var(--motion-cinematic) var(--ease-editorial) 700ms both;
-}
 .lede {
-  margin: 0 0 clamp(24px, 3vw, 36px);
+  margin: 0 0 clamp(26px, 3vw, 38px);
   max-width: 30rem;
+  font-size: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);
   color: rgb(247 243 235 / 0.86);
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .actions {
@@ -114,26 +94,21 @@
 .primary {
   display: inline-flex;
   align-items: center;
-  min-height: 52px;
+  gap: 12px;
+  min-height: 54px;
   padding: 0 30px;
   background: var(--color-ivory);
   color: var(--color-olive-noir);
   font-size: 0.875rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-decoration: none;
-  transition: background-color var(--motion-medium) var(--ease-editorial);
+  transition: background-color 220ms var(--ease-editorial);
 }
 .primary:hover {
   background: var(--color-muted-stone);
 }
 .secondary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-champagne);
+  color: var(--color-ivory);
 }
 
 .credit {
@@ -142,65 +117,143 @@
   bottom: 28px;
   margin: 0;
   font-size: var(--type-label);
-  color: rgb(247 243 235 / 0.6);
+  color: rgb(247 243 235 / 0.62);
 }
 
+/* floating editorial scroll indicator: no badge, no background */
 .cue {
   position: absolute;
   left: 50%;
-  bottom: 0;
-  width: 44px;
-  height: 72px;
-  margin-left: -22px;
+  bottom: 22px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  text-decoration: none;
+  color: var(--color-ivory);
+  transform: translateX(-50%);
 }
-.cue span {
+.cueText {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 10px rgb(20 14 10 / 0.55);
+}
+.cueLine {
   width: 1px;
-  height: 52px;
-  background: linear-gradient(var(--color-champagne), transparent);
-  animation: cue 2.6s var(--ease-editorial) infinite;
+  height: 40px;
+  background: linear-gradient(var(--color-champagne), rgb(184 154 101 / 0.2));
+  transform-origin: top;
 }
-@keyframes cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
+.cueArrow {
+  width: 10px;
+  height: 6px;
+  margin-top: -8px;
+  color: var(--color-champagne);
+}
+
+/* entrance: eyebrow, headline through a vertical mask with the italic line
+   staggered, then copy and actions. During the opening (html.intro) it waits. */
+.eyebrow,
+.lede,
+.actions {
+  animation: fade var(--motion-editorial) var(--ease-editorial) var(--d, 650ms) both;
+}
+.eyebrow {
+  --d: 150ms;
+}
+.actions {
+  --d: 800ms;
+}
+.line > * {
+  animation: rise 1100ms var(--ease-editorial) var(--d, 260ms) both;
+}
+.line:nth-child(2) > * {
+  --d: 430ms;
+}
+.cue {
+  animation: fadeCentered 900ms var(--ease-editorial) 1200ms both;
+}
+.cueLine {
+  animation: breathe 3.6s ease-in-out 2.2s infinite;
+}
+:global(html.intro) .hero * {
+  animation-play-state: paused;
+}
+:global(html.intro-out) .hero * {
+  animation-play-state: running;
+}
+@keyframes rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeCentered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+/* gentle: the line simply dims and returns */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
   }
   50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  51% {
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
+    opacity: 0.45;
   }
 }
 
-/* portrait screens (phones and tablets): portrait crop, headline at the top */
+/* portrait screens (phones, tablets): portrait crop, type at the top */
 @media (max-aspect-ratio: 1/1) {
   .photo {
     object-position: 50% 60%;
   }
   .shade {
     background:
-      linear-gradient(180deg, rgb(24 17 11 / 0.72) 0%, rgb(24 17 11 / 0.35) 38%, rgb(24 17 11 / 0) 55%),
-      linear-gradient(0deg, rgb(24 17 11 / 0.35) 0%, rgb(24 17 11 / 0) 25%);
+      linear-gradient(180deg, rgb(28 20 14 / 0.72) 0%, rgb(28 20 14 / 0.38) 40%, rgb(28 20 14 / 0) 58%),
+      linear-gradient(0deg, rgb(28 20 14 / 0.36) 0%, rgb(28 20 14 / 0) 26%);
   }
   .copy {
-    top: calc(var(--nav-h) + 28px);
+    top: calc(var(--nav-h) + clamp(20px, 4vh, 44px));
     bottom: auto;
   }
-  .lede {
-    font-size: 1rem;
+  .cue {
+    display: none;
   }
   .credit {
     left: var(--margin);
     right: auto;
   }
-  .cue {
-    display: none;
+}
+@media (max-width: 480px) {
+  .lede {
+    font-size: 1rem;
+  }
+  .primary {
+    min-height: 50px;
+    padding: 0 24px;
   }
 }

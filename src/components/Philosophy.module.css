@@ -1,36 +1,34 @@
 /* 12-column editorial composition, 1440px reference.
-   headline  1–10 │ portrait 7–12 (offset down)
-   copy      2–5  │
-   detail    1–4 (lower, smaller)                      */
+   headline     1–11
+   left column  1–5  (label, subhead, copy, CTA, craftsmanship image beneath)
+   couple photo 7–12 (offset slightly up into the headline's space)           */
 .section {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--grid-gap);
-  padding: clamp(112px, 13vw, 200px) var(--margin) clamp(112px, 12vw, 180px);
+  padding: clamp(112px, 12vw, 184px) var(--margin) clamp(80px, 9vw, 140px);
   background: var(--color-ivory);
 }
 
 .headline {
-  grid-column: 1 / 11;
-  grid-row: 1;
+  grid-column: 1 / 12;
   font-size: var(--type-section);
   line-height: 1.02;
   letter-spacing: -0.01em;
-  margin-bottom: clamp(56px, 7vw, 112px);
-  text-wrap: balance;
+  margin-bottom: clamp(56px, 6vw, 96px);
 }
 .lineWrap {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
+  padding: 0 0.06em 0.1em 0;
 }
 .line {
   display: block;
   transform: translateY(105%);
-  transition: transform var(--motion-cinematic) var(--ease-editorial);
+  transition: transform 750ms var(--ease-editorial);
 }
 .lineWrap:nth-child(2) .line {
-  transition-delay: 140ms;
+  transition-delay: 120ms;
 }
 .headline em {
   font-style: italic;
@@ -40,69 +38,79 @@
   transform: none;
 }
 
+.left {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 4vw, 56px);
+}
+
 .copy {
-  grid-column: 2 / 6;
-  grid-row: 2;
-  align-self: start;
-  max-width: 26rem;
-  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  max-width: 32rem;
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition:
-    opacity var(--motion-editorial) var(--ease-editorial) 200ms,
-    transform var(--motion-editorial) var(--ease-editorial) 200ms;
+    opacity 700ms var(--ease-editorial) 150ms,
+    transform 700ms var(--ease-editorial) 150ms;
 }
 .copy[data-in="true"] {
   opacity: 1;
   transform: none;
 }
-.copy p {
+.subhead {
+  font-size: var(--type-secondary);
+  line-height: 1.1;
+}
+.subhead span {
+  display: block;
+  white-space: nowrap;
+}
+.body {
   margin: 0;
-}
-.kicker {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.375rem;
-  line-height: 1;
-  color: var(--color-text-primary);
-  margin-bottom: 20px !important;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--color-champagne);
-  width: fit-content;
+  color: var(--color-text-secondary);
 }
 
-.portrait {
+.craft {
+  margin: 0;
+  width: 78%;
+}
+.couple {
   grid-column: 7 / 13;
-  grid-row: 2 / 4;
-  margin: clamp(-120px, -6vw, -40px) 0 0;
-}
-.detail {
-  grid-column: 1 / 4;
-  grid-row: 3;
-  align-self: end;
-  margin: clamp(80px, 10vw, 160px) 0 0;
+  margin: clamp(-72px, -4vw, -24px) 0 0;
 }
 
-/* image reveal: the frame opens upward, the photo settles from a slight scale */
+/* image reveals: primary frame opens upward (1100ms); craft image a beat later,
+   with a shorter, different timing (800ms) so the two never move as one */
 .frame {
   overflow: hidden;
   clip-path: inset(100% 0 0 0);
-  transition: clip-path var(--motion-cinematic) var(--ease-curtain);
 }
 .img {
   width: 100%;
   height: auto;
-  transform: scale(1.08);
-  transition: transform 2200ms var(--ease-editorial);
+  transform: scale(1.04);
+}
+.couple .frame {
+  transition: clip-path 1100ms var(--ease-curtain);
+}
+.couple .img {
+  transition: transform 1800ms var(--ease-editorial);
+}
+.craft .frame {
+  transition: clip-path 800ms var(--ease-curtain) 200ms;
+}
+.craft .img {
+  transition: transform 1400ms var(--ease-editorial) 200ms;
 }
 [data-in="true"] .frame {
   clip-path: inset(0);
 }
 [data-in="true"] .img {
   transform: none;
-}
-.detail .frame {
-  transition-delay: 250ms;
 }
 
 .caption {
@@ -112,43 +120,46 @@
   text-align: right;
 }
 
-/* tablet: same idea, less overlap */
 @media (max-width: 1024px) {
   .headline {
     grid-column: 1 / -1;
   }
-  .copy {
-    grid-column: 1 / 6;
+  .left {
+    grid-column: 1 / 7;
   }
-  .portrait {
+  .couple {
     grid-column: 7 / 13;
     margin-top: 0;
   }
-  .detail {
-    grid-column: 1 / 5;
+  .craft {
+    width: 90%;
   }
 }
 
-/* mobile: stacked, portrait full width, detail offset right */
+/* mobile: headline → couple → copy → craft (offset right) */
 @media (max-width: 760px) {
   .section {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-block: 96px 72px;
   }
   .headline,
-  .copy,
-  .portrait {
+  .left,
+  .couple {
     grid-column: 1 / -1;
-    grid-row: auto;
   }
   .headline {
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
-  .copy {
-    margin-bottom: 48px;
+  .couple {
+    grid-row: 2;
+    margin: 0 0 48px;
   }
-  .detail {
-    grid-column: 2 / -1;
-    grid-row: auto;
-    margin-top: 40px;
+  .left {
+    grid-row: 3;
+    gap: 40px;
+  }
+  .craft {
+    width: 72%;
+    align-self: flex-end;
   }
 }

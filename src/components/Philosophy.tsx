@@ -1,10 +1,12 @@
 import Image from "next/image";
+import ArrowUpRight from "./ArrowUpRight";
 import Reveal from "./Reveal";
 import styles from "./Philosophy.module.css";
 
 /**
- * Brand philosophy: the quiet ivory beat between the hero and the Wedding Walk.
+ * Brand philosophy (V2): human connection and craftsmanship.
  * Copy is proposed brand copy, pending client approval.
+ * Imagery is generated campaign imagery, not a documented Catapult wedding.
  */
 export default function Philosophy() {
   return (
@@ -18,42 +20,52 @@ export default function Philosophy() {
         </span>
       </Reveal>
 
-      <Reveal className={styles.copy}>
-        <p className={styles.kicker}>Our story</p>
-        <p>
-          Every extraordinary celebration begins with understanding the people behind it. At
-          Catapult Weddings, we bring together imagination, craftsmanship and meticulous planning
-          to create celebrations that feel unmistakably yours.
-        </p>
-      </Reveal>
+      <div className={styles.left}>
+        <Reveal className={styles.copy}>
+          <p className="eyebrow">The Catapult philosophy</p>
+          <h3 className={styles.subhead}>
+            <span>Extraordinary begins</span> <span>with understanding.</span>
+          </h3>
+          <p className={styles.body}>
+            Every extraordinary celebration begins with understanding the people behind it. At
+            Catapult Weddings, imagination meets craftsmanship and meticulous planning to create
+            celebrations that feel unmistakably yours.
+          </p>
+          {/* Points to the journey for now; becomes the Our Story page once that page is built. */}
+          <a className="text-link" href="#journey">
+            Discover Our Story
+            <ArrowUpRight />
+          </a>
+        </Reveal>
 
-      <Reveal as="figure" className={styles.portrait} threshold={0.1}>
+        <Reveal as="figure" className={styles.craft} threshold={0.15}>
+          <div className={styles.frame}>
+            <Image
+              src="/media/philosophy-v2-craft.jpg"
+              alt="A florist's hands set a blush garden rose into an installation of roses, peonies and eucalyptus."
+              width={1792}
+              height={2400}
+              sizes="(max-width: 760px) 70vw, 24vw"
+              quality={80}
+              className={styles.img}
+            />
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal as="figure" className={styles.couple} threshold={0.12}>
         <div className={styles.frame}>
           <Image
-            src="/media/philosophy-portrait.jpg"
-            alt="The bride in profile beside a carved sandstone pillar, her sheer ivory dupatta edged in antique gold."
-            width={1792}
-            height={2400}
-            sizes="(max-width: 760px) 100vw, 42vw"
+            src="/media/philosophy-v2-couple.jpg"
+            alt="A bride in a rose lehenga and a groom in an ivory sherwani laugh together, holding hands, in a floral palace courtyard."
+            width={1856}
+            height={2304}
+            sizes="(max-width: 760px) 100vw, 46vw"
             quality={80}
             className={styles.img}
           />
         </div>
         <figcaption className={styles.caption}>Concept imagery</figcaption>
-      </Reveal>
-
-      <Reveal as="figure" className={styles.detail} threshold={0.1}>
-        <div className={styles.frame}>
-          <Image
-            src="/media/philosophy-detail.jpg"
-            alt=""
-            width={1856}
-            height={2304}
-            sizes="(max-width: 760px) 60vw, 22vw"
-            quality={80}
-            className={styles.img}
-          />
-        </div>
       </Reveal>
     </section>
   );

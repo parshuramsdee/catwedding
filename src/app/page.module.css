@@ -1,7 +1,8 @@
 .upcoming {
   min-height: 100svh;
   padding: clamp(96px, 12vw, 180px) var(--margin);
-  background: var(--color-ivory);
+  background: var(--color-paper);
+  border-top: 1px solid var(--color-muted-stone);
 }
 
 .heading {
